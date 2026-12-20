@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- honeypot-live ---
+# live data from the VM (attacker IPs, sessions)
+data/
+# captured malware, must never reach GitHub
+downloads/
+*.zip
+# GeoLite database (licensed + large)
+*.mmdb
+# API keys
+.env
