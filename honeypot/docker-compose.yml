@@ -1,0 +1,15 @@
+# Runs Cowrie, the fake SSH server, in its own container.
+# Bots connect to port 22 on the VM, Docker passes that to Cowrie on 2222 inside the box.
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: cowrie
+    restart: unless-stopped        # comes back by itself after a crash or reboot
+    ports:
+      - "22:2222"
+    volumes:
+      # logs + downloaded files live on the VM so they survive container restarts
+      - ./var:/cowrie/cowrie-git/var
+      # my overrides on top of Cowrie's default config
+      - ./cowrie.cfg:/cowrie/cowrie-git/etc/cowrie.cfg:ro
+    mem_limit: 400m                # the VM only has 1 GB, don't let the trap eat it all
