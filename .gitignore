@@ -232,3 +232,4 @@ downloads/
 *.mmdb
 # API keys
 .env
+honeypot/var/
