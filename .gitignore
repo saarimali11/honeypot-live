@@ -234,3 +234,4 @@ downloads/
 .env
 honeypot/var/
 .venv/
+__pycache__/
