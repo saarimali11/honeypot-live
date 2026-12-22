@@ -233,3 +233,4 @@ downloads/
 # API keys
 .env
 honeypot/var/
+.venv/
