@@ -75,6 +75,13 @@ def intel(record):
 def stats(report, info):
     """Creature stats (0-100) worked out from real data, not made up."""
     packed = round(report["entropy"] / 8 * 100)
+
+    # test files and planted keys aren't "stealthy", antivirus just has nothing to catch
+    tiny = report.get("size") is not None and report["size"] < 1024
+    if report.get("type") == "ssh_key" or (tiny and (info.get("sandbox_score") or 0) <= 1):
+        kind = "persistence" if report.get("type") == "ssh_key" else "scout"
+        return {"class": kind, "spread": 0, "stealth": None, "packed": packed, "age_days": 0}
+
     spread = (info.get("sandbox_score") or 0) * 10
     # stealth = share of antivirus engines that DON'T catch it (unknown files count as stealthy)
     pct = info.get("detection_pct")
@@ -83,8 +90,7 @@ def stats(report, info):
     if info.get("first_seen"):
         first = datetime.fromisoformat(info["first_seen"]).replace(tzinfo=timezone.utc)
         age_days = (datetime.now(timezone.utc) - first).days
-    return {"spread": spread, "stealth": stealth, "packed": packed, "age_days": age_days}
-
+    return {"class": "payload", "spread": spread, "stealth": stealth, "packed": packed, "age_days": age_days}
 
 def build(folder, key=None):
     """Analyse every file in the downloads folder and return the dex, biggest threats first."""
@@ -120,4 +126,5 @@ if __name__ == "__main__":
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(dex, indent=2))
     for e in dex:
-        print(f'{e["number"]} {e["name"]:<18} spread {e["stats"]["spread"]:>3}  stealth {e["stats"]["stealth"]:>3}  packed {e["stats"]["packed"]:>3}')
+        s = e["stats"]
+        print(f'{e["number"]} {e["name"]:<18} {s.get("class", "payload"):<11} spread {s["spread"]:>3}  stealth {str(s["stealth"]):>4}  packed {s["packed"]:>3}')

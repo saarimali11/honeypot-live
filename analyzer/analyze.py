@@ -30,6 +30,8 @@ def file_type(data):
         return "elf" # a Linux program
     if data[:2] == b"#!":
         return "script" # shell/python script
+    if data.split(b" ", 1)[0] in (b"ssh-rsa", b"ssh-ed25519", b"ecdsa-sha2-nistp256"):
+        return "ssh_key" # an attacker's key, plan so they can log back in
     if data[:2] == b"\x1f\x8b":
         return "gzip"
     if data[:2] == b"PK":

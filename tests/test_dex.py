@@ -53,3 +53,15 @@ def test_build_names_and_numbers_samples(tmp_path, monkeypatch):
     entries = dex.build(tmp_path)
     assert [e["number"] for e in entries] == ["#001", "#002"]
     assert all("webhooks/1" not in u for e in entries for u in e["urls"])
+
+
+
+def test_tiny_harmless_files_are_scouts():
+    s = stats({"entropy": 2.0, "size": 512, "type": "elf"}, intel(None))
+    assert s["class"] == "scout"
+    assert s["stealth"] is None
+
+
+def test_planted_ssh_keys_are_persistence():
+    s = stats({"entropy": 5.9, "size": 389, "type": "ssh_key"}, intel(None))
+    assert s["class"] == "persistence"
