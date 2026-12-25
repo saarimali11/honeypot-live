@@ -92,14 +92,24 @@ def stats(report, info):
         age_days = (datetime.now(timezone.utc) - first).days
     return {"class": "payload", "spread": spread, "stealth": stealth, "packed": packed, "age_days": age_days}
 
-def build(folder, key=None):
-    """Analyse every file in the downloads folder and return the dex, biggest threats first."""
+def build(folder, key=None, cache=None):
+    """Analyse every file in the downloads folder and return the dex, biggest threats first.
+
+    cache is an optional dict of sha256 -> MalwareBazaar record, so the exporter
+    doesn't ask MalwareBazaar about the same file every 5 minutes.
+    """
     entries = []
+    cache = {} if cache is None else cache
     for path in sorted(Path(folder).iterdir()):
         if not path.is_file():
             continue
         report = analyze(path)
-        info = intel(lookup(report["sha256"], key))
+        sha = report["sha256"]
+        if sha not in cache:
+            record = lookup(sha, key)
+            if record:  # only remember hits, unknown files get re-checked next run
+                cache[sha] = record
+        info = intel(cache.get(sha))
         entries.append({
             "name": NAMES.get(report["sha256"], "Unnamed"),
             "sha256": report["sha256"],
