@@ -1,0 +1,218 @@
+{
+ "updated": "2026-12-26T15:15:05Z",
+ "first_attack": "2026-12-21T15:26:25.229398Z",
+ "sessions": 13592,
+ "attackers": 551,
+ "logged_in": 12578,
+ "countries": [
+  [
+   "United States",
+   113
+  ],
+  [
+   "Vietnam",
+   86
+  ],
+  [
+   "Germany",
+   66
+  ],
+  [
+   "Romania",
+   11
+  ],
+  [
+   "Russia",
+   4
+  ],
+  [
+   "Thailand",
+   3
+  ],
+  [
+   "India",
+   3
+  ],
+  [
+   "Uzbekistan",
+   2
+  ],
+  [
+   "Mexico",
+   2
+  ],
+  [
+   "Hong Kong",
+   2
+  ]
+ ],
+ "kinds": [
+  [
+   "recon",
+   10322
+  ],
+  [
+   "brute_force",
+   1499
+  ],
+  [
+   "scan",
+   909
+  ],
+  [
+   "malware_drop",
+   827
+  ],
+  [
+   "honeypot_check",
+   35
+  ]
+ ],
+ "techniques": [
+  [
+   "T1110",
+   "Brute Force",
+   12683
+  ],
+  [
+   "T1078",
+   "Valid Accounts",
+   12578
+  ],
+  [
+   "T1059.004",
+   "Unix Shell",
+   11182
+  ],
+  [
+   "T1082",
+   "System Information Discovery",
+   8868
+  ],
+  [
+   "T1497",
+   "Virtualization/Sandbox Evasion",
+   835
+  ],
+  [
+   "T1105",
+   "Ingress Tool Transfer",
+   827
+  ],
+  [
+   "T1098.004",
+   "SSH Authorized Keys",
+   11
+  ]
+ ],
+ "top_passwords": [
+  [
+   "123456",
+   555
+  ],
+  [
+   "123",
+   303
+  ],
+  [
+   "1234",
+   248
+  ],
+  [
+   "12345678",
+   176
+  ],
+  [
+   "root",
+   139
+  ],
+  [
+   "password",
+   138
+  ],
+  [
+   "12345",
+   125
+  ],
+  [
+   "1",
+   119
+  ],
+  [
+   "admin",
+   117
+  ],
+  [
+   "123456789",
+   99
+  ]
+ ],
+ "top_usernames": [
+  [
+   "root",
+   6640
+  ],
+  [
+   "admin",
+   574
+  ],
+  [
+   "ubuntu",
+   238
+  ],
+  [
+   "user",
+   175
+  ],
+  [
+   "deploy",
+   141
+  ],
+  [
+   "test",
+   118
+  ],
+  [
+   "developer",
+   83
+  ],
+  [
+   "user1",
+   80
+  ],
+  [
+   "git",
+   69
+  ],
+  [
+   "debian",
+   67
+  ]
+ ],
+ "per_day": [
+  [
+   "2026-12-21",
+   1460
+  ],
+  [
+   "2026-12-22",
+   468
+  ],
+  [
+   "2026-12-23",
+   5644
+  ],
+  [
+   "2026-12-24",
+   1925
+  ],
+  [
+   "2026-12-25",
+   2212
+  ],
+  [
+   "2026-12-26",
+   1883
+  ]
+ ]
+}

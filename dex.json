@@ -1,0 +1,350 @@
+[
+ {
+  "name": "Revenant",
+  "sha256": "6d1fe6ab3cd04ca5d1ab790339ee2b6577553bc042af3b7587ece0c195267c9b",
+  "size": 4745,
+  "type": "script",
+  "cpu": null,
+  "entropy": 5.83,
+  "upx": false,
+  "strings": [
+   "#!/bin/bash",
+   "MYSELF=`realpath $0`",
+   "DEBUG=/dev/null",
+   "echo $MYSELF >> $DEBUG",
+   "if [ \"$EUID\" -ne 0 ]",
+   "NEWMYSELF=`mktemp -u 'XXXXXXXX'`",
+   "sudo cp $MYSELF /opt/$NEWMYSELF",
+   "sudo sh -c \"echo '#!/bin/sh -e' > /etc/rc.local\"",
+   "sudo sh -c \"echo /opt/$NEWMYSELF >> /etc/rc.local\"",
+   "sudo sh -c \"echo 'exit 0' >> /etc/rc.local\""
+  ],
+  "urls": [],
+  "intel": {
+   "known": true,
+   "tags": [
+    "IRC",
+    "sh"
+   ],
+   "threat_name": "Linux.Trojan.Generic",
+   "detection_pct": 66.67,
+   "sandbox_score": 9,
+   "behaviours": [
+    "Contacts a large (100019) amount of remote hosts",
+    "Creates a large amount of network flows",
+    "Adds new SSH keys",
+    "File and Directory Permissions Modification",
+    "Creates Raw socket",
+    "Executes dropped EXE"
+   ],
+   "first_seen": "2017-06-15"
+  },
+  "stats": {
+   "class": "payload",
+   "spread": 90,
+   "stealth": 33,
+   "packed": 73,
+   "age_days": 3481
+  },
+  "number": "#001"
+ },
+ {
+  "name": "Unnamed",
+  "sha256": "326eea0221b61a452173e9a56f515dd42b09f5de5f8f868a33e432e4ea18bc3b",
+  "size": 20971520,
+  "type": "elf",
+  "cpu": "x86-64",
+  "entropy": 6.28,
+  "upx": false,
+  "strings": [
+   "/lib64/ld-linux-x86-64.so.2",
+   "TegskTGfBzL5ZXVeATJZ/Kg4gGwZNHviZINPIVp6K/-aw3x4amOW3feyTomlq7/WXkOJPhAhVPtgkpGtlhH",
+   "libpam.so.0",
+   "__gmon_start__",
+   "libpthread.so.0",
+   "__errno_location",
+   "pthread_sigmask",
+   "pthread_cond_wait",
+   "pthread_detach",
+   "pthread_cond_broadcast"
+  ],
+  "urls": [
+   "http://inet-ip.info/iphttps://api.ipify.org/idna:",
+   "http://invalidlookup",
+   "http://ipgrab.io/https://ident.me/if-modified-sinceillegal",
+   "http://ipinfo.io/ipif-unmodified-sinceillegal",
+   "https://checkip.amazonaws.com/illegal",
+   "[discord webhook redacted]",
+   "https://ip.seeip.org/in"
+  ],
+  "intel": {
+   "known": true,
+   "tags": [
+    "elf",
+    "Mirai",
+    "wraith"
+   ],
+   "threat_name": "Linux.Trojan.Multiverze",
+   "detection_pct": 75.0,
+   "sandbox_score": 1,
+   "behaviours": [],
+   "first_seen": "2023-11-30"
+  },
+  "stats": {
+   "class": "payload",
+   "spread": 10,
+   "stealth": 25,
+   "packed": 78,
+   "age_days": 1122
+  },
+  "number": "#002"
+ },
+ {
+  "name": "Webhook Wraith",
+  "sha256": "e20f675c8df2bf4abbe8868e0cf7e16869473c9d4fe22e8b8e52d458e9880ac6",
+  "size": 4390912,
+  "type": "elf",
+  "cpu": "x86-64",
+  "entropy": 6.23,
+  "upx": false,
+  "strings": [
+   "/lib64/ld-linux-x86-64.so.2",
+   "TegskTGfBzL5ZXVeATJZ/Kg4gGwZNHviZINPIVp6K/-aw3x4amOW3feyTomlq7/WXkOJPhAhVPtgkpGtlhH",
+   "libpam.so.0",
+   "__gmon_start__",
+   "libpthread.so.0",
+   "__errno_location",
+   "pthread_sigmask",
+   "pthread_cond_wait",
+   "pthread_detach",
+   "pthread_cond_broadcast"
+  ],
+  "urls": [
+   "http://inet-ip.info/iphttps://api.ipify.org/idna:",
+   "http://invalidlookup",
+   "http://ipgrab.io/https://ident.me/if-modified-sinceillegal",
+   "http://ipinfo.io/ipif-unmodified-sinceillegal",
+   "https://checkip.amazonaws.com/illegal",
+   "[discord webhook redacted]",
+   "https://ip.seeip.org/in"
+  ],
+  "intel": {
+   "known": true,
+   "tags": [],
+   "threat_name": "Linux.Trojan.Multiverze",
+   "detection_pct": 75.0,
+   "sandbox_score": 1,
+   "behaviours": [],
+   "first_seen": "2023-08-14"
+  },
+  "stats": {
+   "class": "payload",
+   "spread": 10,
+   "stealth": 25,
+   "packed": 78,
+   "age_days": 1230
+  },
+  "number": "#003"
+ },
+ {
+  "name": "Shroud",
+  "sha256": "8d61e43e792b4bb331f1690fe2da11626c232667f93efc658af4a82ab13b90a2",
+  "size": 4964384,
+  "type": "elf",
+  "cpu": "x86-64",
+  "entropy": 8.0,
+  "upx": false,
+  "strings": [
+   "<,(n]c",
+   "(|_P'T",
+   "n><)P-",
+   "D(5-}~",
+   "Gy;&c2gP\\",
+   "%C&iH\"",
+   "c^4*HV=",
+   "g@,pT>",
+   "!X' B~",
+   "C]8BI["
+  ],
+  "urls": [
+   "http://upx.sf.net"
+  ],
+  "intel": {
+   "known": true,
+   "tags": [
+    "CoinMiner",
+    "elf",
+    "upx",
+    "xmrig"
+   ],
+   "threat_name": "Linux.Coinminer.XMRig",
+   "detection_pct": 50.0,
+   "sandbox_score": null,
+   "behaviours": [],
+   "first_seen": "2026-06-07"
+  },
+  "stats": {
+   "class": "payload",
+   "spread": 0,
+   "stealth": 50,
+   "packed": 100,
+   "age_days": 202
+  },
+  "number": "#004"
+ },
+ {
+  "name": "Twin Hello (x64)",
+  "sha256": "e374a7ad447d2cf791ecae122894a51ba723901ea132e7fa16cd47c44e4a1769",
+  "size": 512,
+  "type": "elf",
+  "cpu": "x86-64",
+  "entropy": 1.84,
+  "upx": false,
+  "strings": [
+   "Hello, world!",
+   ".shstrtab"
+  ],
+  "urls": [],
+  "intel": {
+   "known": true,
+   "tags": [
+    "cowrie",
+    "elf",
+    "honeypot"
+   ],
+   "threat_name": null,
+   "detection_pct": 0.0,
+   "sandbox_score": 1,
+   "behaviours": [],
+   "first_seen": "2018-06-01"
+  },
+  "stats": {
+   "class": "scout",
+   "spread": 0,
+   "stealth": null,
+   "packed": 23,
+   "age_days": 0
+  },
+  "number": "#005"
+ },
+ {
+  "name": "Squatter",
+  "sha256": "a8460f446be540410004b1a8db4083773fa46f7fe76fa84219c93daa1669f8f2",
+  "size": 389,
+  "type": "ssh_key",
+  "cpu": null,
+  "entropy": 5.91,
+  "upx": false,
+  "strings": [
+   "ssh-rsa AAAAB3NzaC1yc2EAAAABJQAAAQEArDp4cun2lhr4KUhBGE7VvAcwdli2a8dbnrTOrbMz1+5O73fcBOx8NVbUT0bUanUV9tJ2/9p7+vD0EpZ3Tz/+\u2026"
+  ],
+  "urls": [],
+  "intel": {
+   "known": true,
+   "tags": [
+    "Linux malware"
+   ],
+   "threat_name": null,
+   "detection_pct": 0.0,
+   "sandbox_score": null,
+   "behaviours": [],
+   "first_seen": "2018-07-05"
+  },
+  "stats": {
+   "class": "persistence",
+   "spread": 0,
+   "stealth": null,
+   "packed": 74,
+   "age_days": 0
+  },
+  "number": "#006"
+ },
+ {
+  "name": "Twin Hello (x86)",
+  "sha256": "f74a8b06db4f8f48f4a19ea5c01bade2a0dfb9290c4ed04a3f1a3eaa298a843d",
+  "size": 348,
+  "type": "elf",
+  "cpu": "x86 (32-bit)",
+  "entropy": 2.71,
+  "upx": false,
+  "strings": [
+   "Hello, world!",
+   ".shstrtab"
+  ],
+  "urls": [],
+  "intel": {
+   "known": true,
+   "tags": [
+    "cowrie",
+    "elf",
+    "honeypot"
+   ],
+   "threat_name": null,
+   "detection_pct": 0.0,
+   "sandbox_score": 1,
+   "behaviours": [],
+   "first_seen": "2019-12-27"
+  },
+  "stats": {
+   "class": "scout",
+   "spread": 0,
+   "stealth": null,
+   "packed": 34,
+   "age_days": 0
+  },
+  "number": "#007"
+ },
+ {
+  "name": "Echo",
+  "sha256": "af77b643964afd794460d28ab8a11b0ec8790cd5463abfde126613a4f3bccd32",
+  "size": 26,
+  "type": "script",
+  "cpu": null,
+  "entropy": 3.72,
+  "upx": false,
+  "strings": [
+   "#!/bin/bash",
+   "echo \"xxxxxx\""
+  ],
+  "urls": [],
+  "intel": {
+   "known": true,
+   "tags": [],
+   "threat_name": null,
+   "detection_pct": 4.17,
+   "sandbox_score": 1,
+   "behaviours": [],
+   "first_seen": "2026-09-05"
+  },
+  "stats": {
+   "class": "scout",
+   "spread": 0,
+   "stealth": null,
+   "packed": 46,
+   "age_days": 0
+  },
+  "number": "#008"
+ },
+ {
+  "name": "Unnamed",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "size": 0,
+  "type": "data",
+  "cpu": null,
+  "entropy": 0.0,
+  "upx": false,
+  "strings": [],
+  "urls": [],
+  "intel": {
+   "known": false
+  },
+  "stats": {
+   "class": "scout",
+   "spread": 0,
+   "stealth": null,
+   "packed": 0,
+   "age_days": 0
+  },
+  "number": "#009"
+ }
+]
