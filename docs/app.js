@@ -76,6 +76,7 @@ function showStats(s) {
   bars('kinds', s.kinds, r => KINDS[r[0]] || r[0]);
   // techniques come as [id, name, count]
   bars('techniques', s.techniques, r => r[0] + '  ' + r[1], r => r[2]);
+  bars('countries', s.countries);
 
   // attacks per day as columns
   const box = document.getElementById('days');
@@ -95,7 +96,10 @@ function showStats(s) {
 
 async function refresh() {
   try {
-    showStats(await load('stats.json'));
+    // load both at the same time instead of one after the other
+    const [stats, attacks] = await Promise.all([load('stats.json'), load('attacks.json')]);
+    showStats(stats);
+    Globe.update(attacks);
   } catch (err) {
     document.getElementById('updated').textContent = 'could not reach the live data, try again in a bit';
     console.error(err);

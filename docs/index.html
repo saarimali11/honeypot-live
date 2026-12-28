@@ -59,11 +59,33 @@
 
     <h3>MITRE ATT&amp;CK techniques seen</h3>
     <ol class="bars" id="techniques"></ol>
+
+  <!-- ============ GLOBE ============ -->
+  <section class="band" id="globe">
+    <div class="tag"><b>H-003</b><span>attacks.json</span></div>
+    <h2>Where they come from</h2>
+    <div class="globe-wrap">
+      <div class="globe-box"><canvas id="globe-canvas" aria-label="Spinning globe with lines from attackers to my server"></canvas></div>
+      <div>
+        <p class="key"><i class="k-red"></i>an attack on its way in</p>
+        <p class="key"><i class="k-dot"></i>attackers, bigger = more attacks</p>
+        <p class="key"><i class="k-green"></i>my trap</p>
+        <h3>Top countries (recent)</h3>
+        <ol class="bars" id="countries"></ol>
+        <p class="small" id="globe-note"></p>
+        <p class="small">Drag the globe to spin it. Locations are city-level at best, and many bots run from rented servers, so a country here is where the machine sits, not the person.</p>
+      </div>
+    </div>
+  </section>
   </section>
 </main>
 
 <footer><span>Every IP is masked (last number → xx). Malware is only ever read, never run.</span></footer>
 
+<!-- d3 for the globe maths, topojson to unpack the world map. pinned versions so nothing breaks -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="globe.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
