@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honeypot Live · Saarim Ali</title>
+<meta name="description" content="A real SSH honeypot on the internet. Live attacks, where they come from, and the malware they leave behind.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Grenze+Gotisch:wght@500;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="mark" href="https://saarimali11.github.io">SA</a>
+  <div class="links">
+    <a href="#stats">Stats</a>
+    <a href="#globe">Globe</a>
+    <a href="#feed">Feed</a>
+    <a href="#dex">Malwaredex</a>
+  </div>
+</nav>
+
+<main>
+  <!-- ============ INTRO ============ -->
+  <header class="band intro">
+    <div class="tag"><b>H-001</b><span>trap.status</span></div>
+    <h1>Honeypot Live</h1>
+    <p class="lede">A fake server I left open on the internet. Every bot that breaks in gets watched, mapped and logged. Nothing here is staged.</p>
+    <p class="live"><span class="dot"></span><span id="updated">loading live data…</span></p>
+  </header>
+
+  <!-- ============ STATS ============ -->
+  <section class="band" id="stats">
+    <div class="tag"><b>H-002</b><span>stats.json</span></div>
+    <h2>By the numbers</h2>
+
+    <!-- the big counters, filled in by app.js -->
+    <div class="tiles">
+      <div class="tile"><span class="num" id="n-sessions">–</span><span class="lbl">attack sessions</span></div>
+      <div class="tile"><span class="num" id="n-attackers">–</span><span class="lbl">different attackers</span></div>
+      <div class="tile"><span class="num" id="n-loggedin">–</span><span class="lbl">bots that "got in"</span></div>
+      <div class="tile"><span class="num" id="n-days">–</span><span class="lbl">days online</span></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Top passwords tried</h3>
+        <ol class="bars" id="passwords"></ol>
+      </div>
+      <div>
+        <h3>What they did</h3>
+        <ol class="bars" id="kinds"></ol>
+      </div>
+    </div>
+
+    <h3>Attacks per day</h3>
+    <div class="days" id="days"></div>
+
+    <h3>MITRE ATT&amp;CK techniques seen</h3>
+    <ol class="bars" id="techniques"></ol>
+  </section>
+</main>
+
+<footer><span>Every IP is masked (last number → xx). Malware is only ever read, never run.</span></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
