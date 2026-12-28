@@ -1,0 +1,66 @@
+/* Honeypot Live same colours and fonts as my portfolio so they feel like one site */
+
+/* the site is dark on purpose, so it stays dark even in light mode */
+:root{
+  color-scheme:dark;
+  --bg:#07070a; --ink:#e9e4dc; --dim:#8d877f; --line:#24222a;
+  --blood:#c3142f; --blood2:#5c0a17; --green:#0b7a33;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --grot:"Archivo","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2{font-family:"Grenze Gotisch",serif;font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(40px,6vw,72px);margin-bottom:28px}
+h3{font:700 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:40px 0 14px}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,110px) max(5vw,18px);max-width:1240px;margin:0 auto}
+
+/* top bar */
+nav{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;
+  padding:14px max(5vw,18px);background:linear-gradient(var(--bg),transparent)}
+nav .mark{font-family:"Grenze Gotisch",serif;font-size:24px;text-decoration:none}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font:700 13px/1 var(--mono);text-transform:uppercase;padding:10px 0}
+nav .links a:hover{box-shadow:inset 0 -2px 0 var(--ink)}
+
+/* little red log label above each section, same as the portfolio */
+.tag{display:inline-flex;font:700 13px/1 var(--mono);margin:0 0 18px}
+.tag b{background:var(--blood);color:#fff;padding:6px 9px}
+.tag span{border:1px solid var(--line);border-left:0;padding:5px 9px;color:var(--dim);font-weight:400}
+
+/* intro */
+.intro{min-height:70svh;display:grid;align-content:end}
+.intro h1{font-size:clamp(64px,12vw,160px);font-weight:700}
+.lede{max-width:44ch;color:var(--dim);margin:.6em 0 0}
+.live{font:13px/1 var(--mono);color:var(--dim);display:flex;align-items:center;gap:10px;margin-top:24px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--blood);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* big counters */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--line)}
+.tile{padding:22px 18px 22px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.num{font:800 clamp(44px,6vw,76px)/1 var(--grot);font-stretch:70%;font-variant-numeric:tabular-nums}
+.lbl{font:13px/1.3 var(--mono);color:var(--dim)}
+
+/* two columns of bar lists */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 48px}
+
+/* a bar list: label on the left, count on the right, bar underneath */
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font:14px/1.3 var(--mono)}
+.bars .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .count{color:var(--dim);font-variant-numeric:tabular-nums}
+.bars .bar{grid-column:1/-1;height:4px;background:var(--line)}
+.bars .bar i{display:block;height:100%;background:var(--blood)}
+.bars small{color:var(--dim)}
+
+/* attacks per day, simple column chart */
+.days{display:flex;align-items:flex-end;gap:6px;height:180px;border-bottom:1px solid var(--line)}
+.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font:11px/1 var(--mono);color:var(--dim)}
+.days i{display:block;width:100%;max-width:60px;background:var(--blood);min-height:2px}
+
+footer{text-align:center;color:var(--dim);font:13px/1.5 var(--mono);padding:20px 18px 48px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
