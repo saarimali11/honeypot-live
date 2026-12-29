@@ -90,9 +90,21 @@
       <div class="term-box">
         <div class="term-info" id="term-info"></div>
         <div class="term" id="term" aria-live="polite"></div>
-        <p class="small">Commands are shown as typed (IPs masked, long lines cut). The trap fakes the replies, so nothing a bot runs here ever touches a real system.</p>
+                <p class="small">Commands are shown as typed (IPs masked, long lines cut). The green # lines are my notes on what each one does. The trap fakes the replies, so nothing a bot runs here ever touches a real system.</p>
       </div>
     </div>
+
+    <!-- what the tags in the list mean -->
+    <h3>What the tags mean</h3>
+    <dl class="legend">
+      <div><dt>scan</dt><dd>Connected to see if anything was there, then left.</dd></div>
+      <div><dt>brute force</dt><dd>Guessed usernames and passwords over and over.</dd></div>
+      <div><dt>recon</dt><dd>Got in and looked around: OS, CPU, who's logged in.</dd></div>
+      <div><dt class="k-honeypot_check">trap check</dt><dd>Ran tests to see if my server was a honeypot. A lot of them do this first now.</dd></div>
+      <div><dt class="k-malware_drop">malware</dt><dd>Tried to download or plant something to stay in or take over.</dd></div>
+      <div><dt class="k-miner">miner</dt><dd>Tried to start a crypto miner on my CPU.</dd></div>
+    </dl>
+    <p class="small">The T-codes (like T1110) are from MITRE ATT&amp;CK, the standard list security teams use to name attacker techniques. T1110 is password guessing, T1082 is looking up system info, T1105 is downloading tools, T1098.004 is planting SSH keys.</p>
   </section>
 </main>
 
@@ -102,6 +114,7 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="globe.js"></script>
+<script src="explain.js"></script>
 <script src="feed.js"></script>
 <script src="app.js"></script>
 </body>

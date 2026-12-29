@@ -73,6 +73,7 @@ const Feed = (() => {
       el('span', '', `${a.ip} · ${a.country || 'unknown'} · ${a.time ? a.time.slice(0, 16).replace('T', ' ') + ' UTC' : ''}`),
       el('span', '', `${a.tries} login ${a.tries === 1 ? 'try' : 'tries'} · ${a.logged_in ? 'got in' : 'locked out'}`),
       el('span', 'techs', a.techniques.join('  ')),
+            el('p', 'goal', Explain.goal(a)), // plain summary from explain.js
     );
 
     term.replaceChildren();
@@ -100,7 +101,13 @@ const Feed = (() => {
       else char++;
       current.lastChild.textContent = cmd.slice(0, char);
       term.scrollTop = term.scrollHeight;
-      if (char >= cmd.length) { line++; char = 0; current = null; typing = setTimeout(step, still ? 0 : 350); }
+            if (char >= cmd.length) {
+        // finished typing this command, so add a note under it saying what it does
+        const why = Explain.line(cmd);
+        if (why) term.append(el('div', 'why', '# ' + why));
+        line++; char = 0; current = null;
+        typing = setTimeout(step, still ? 0 : 500);
+      }
       else typing = setTimeout(step, TYPE_MS);
     }
     step();
