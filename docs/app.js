@@ -100,6 +100,7 @@ async function refresh() {
     const [stats, attacks] = await Promise.all([load('stats.json'), load('attacks.json')]);
     showStats(stats);
     Globe.update(attacks);
+    Feed.update(attacks);
   } catch (err) {
     document.getElementById('updated').textContent = 'could not reach the live data, try again in a bit';
     console.error(err);

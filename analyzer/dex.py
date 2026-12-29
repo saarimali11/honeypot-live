@@ -27,6 +27,8 @@ MB_API = "https://mb-api.abuse.ch/api/v1/"
 SECRETS = [
     (re.compile(r"https://(?:\w+\.)?discord(?:app)?\.com/api/webhooks/\S+"), "[discord webhook redacted]"),
     (re.compile(r"https://api\.telegram\.org/bot\S+"), "[telegram bot redacted]"),
+     # the name a botnet signs its planted ssh keys with. not something I want on my site
+    (re.compile(r"mdrfckr", re.I), "[tag]"),
 ]
 
 

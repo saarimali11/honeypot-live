@@ -59,6 +59,7 @@
 
     <h3>MITRE ATT&amp;CK techniques seen</h3>
     <ol class="bars" id="techniques"></ol>
+  </section>
 
   <!-- ============ GLOBE ============ -->
   <section class="band" id="globe">
@@ -77,6 +78,21 @@
       </div>
     </div>
   </section>
+
+  <!-- ============ FEED + REPLAY ============ -->
+  <section class="band" id="feed">
+    <div class="tag"><b>H-004</b><span>session.replay</span></div>
+    <h2>Watch them work</h2>
+    <p class="lede">The newest break-ins. Click one to replay exactly what the bot typed once it was inside.</p>
+    <label class="toggle"><input type="checkbox" id="only-cmds"> only show ones that typed commands</label>
+    <div class="feed-wrap">
+      <div class="feed-list" id="feed-list"></div>
+      <div class="term-box">
+        <div class="term-info" id="term-info"></div>
+        <div class="term" id="term" aria-live="polite"></div>
+        <p class="small">Commands are shown as typed (IPs masked, long lines cut). The trap fakes the replies, so nothing a bot runs here ever touches a real system.</p>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -86,6 +102,7 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="globe.js"></script>
+<script src="feed.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
